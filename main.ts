@@ -11,7 +11,11 @@ const PREDICTION =
 // judge brief: one bold, falsifiable call on Bitcoin, AI and 2027 — a
 // $250,000 price threshold plus a named, datable event (the first
 // self-earned BTC purchase by an AI agent), with no hedges.
-if (PREDICTION.length > 180 || PREDICTION.trim().length === 0) {
+if (
+  PREDICTION.length > 180 ||
+  PREDICTION.trim().length === 0 ||
+  PREDICTION.includes("\n")
+) {
   throw new Error(
     `entry must be 1-180 characters, got ${PREDICTION.length}`,
   );
